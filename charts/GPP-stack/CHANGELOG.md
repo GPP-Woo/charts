@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.0-rc.8 (2026-12-08)
+
+- Bumped GPP-app to 0.5.0-rc.1 ([#121]) (`appVersion` 4.0.2, was 4.0.0-rc.0): the rechtsmiddel
+  "anders/geen" for an inzageprocedure, owner checks when creating documents and uploading
+  bestandsdelen, and .NET 10 (base OS Debian 12 -> Ubuntu 24.04; user and port unchanged).
+  4.0.2 differs from 4.0.1 only in its documentation.
+- Bumped GPP-publicatiebank to 3.0.0-rc.3 ([#122]) (`appVersion` 3.0.1, was 3.0.0): the
+  rechtsmiddel `ander`, publications with an inzageprocedure are revoked on the day after the
+  inspection period instead of on its last day, and Pillow 13.0.0 (security fixes). Two
+  database migrations run on startup.
+- Bumped GPP-burgerportaal to 2.1.0-rc.2 ([#120]) (`appVersion` 5.1.0, was 5.1.0-rc.1): .NET 10,
+  Node 24, shows the rechtsmiddel "ander", and a PDF viewer fix.
+- Upgrade notes:
+  - GPP-app 4.0 requires GPP-publicatiebank >= 3.0.1: with 3.0.0, saving an inzageprocedure
+    with the rechtsmiddel "anders/geen" fails. This release ships both; a release that
+    overrides `gpp-publicatiebank.image.tag` must use 3.0.1 or later.
+
+[#120]: https://github.com/GPP-Woo/charts/pull/120
+[#121]: https://github.com/GPP-Woo/charts/pull/121
+[#122]: https://github.com/GPP-Woo/charts/pull/122
+
 ## 0.4.0-rc.7 (2026-11-20)
 
 - Security fix: Open Zaak's nginx `openzaak.nginx.image` `1.28.2` -> `1.30.7@sha256:18414dbd...`,
