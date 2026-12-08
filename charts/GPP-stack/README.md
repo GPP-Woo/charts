@@ -1,6 +1,6 @@
 # gpp-stack
 
-![Version: 0.4.0-rc.7](https://img.shields.io/badge/Version-0.4.0--rc.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.1](https://img.shields.io/badge/AppVersion-1.0.1-informational?style=flat-square)
+![Version: 0.4.0-rc.8](https://img.shields.io/badge/Version-0.4.0--rc.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.1](https://img.shields.io/badge/AppVersion-1.0.1-informational?style=flat-square)
 
 An umbrella chart for the GPP stack
 
@@ -8,9 +8,9 @@ An umbrella chart for the GPP stack
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://GPP-Woo.github.io/charts | gpp-app | 0.5.0-rc.0 |
-| https://GPP-Woo.github.io/charts | gpp-burgerportaal | 2.1.0-rc.1 |
-| https://GPP-Woo.github.io/charts | gpp-publicatiebank | 3.0.0-rc.2 |
+| https://GPP-Woo.github.io/charts | gpp-app | 0.5.0-rc.1 |
+| https://GPP-Woo.github.io/charts | gpp-burgerportaal | 2.1.0-rc.2 |
+| https://GPP-Woo.github.io/charts | gpp-publicatiebank | 3.0.0-rc.3 |
 | https://GPP-Woo.github.io/charts | gpp-zoeken | 0.4.0-rc.3 |
 | https://maykinmedia.github.io/charts/ | openzaak | 1.16.0 |
 
