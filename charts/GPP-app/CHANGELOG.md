@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0-rc.1 (2026-12-08)
+
+- Set appVersion to 4.0.1. The app reads no new or changed environment variables, so templates and values are unchanged.
+
 ## 0.5.0-rc.0 (2026-10-23)
 
 - Set appVersion to 4.0.0-rc.0. The app reads no new or changed environment variables, so templates and values are unchanged.
