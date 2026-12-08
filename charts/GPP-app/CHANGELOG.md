@@ -2,7 +2,9 @@
 
 ## 0.5.0-rc.1 (2026-12-08)
 
-- Set appVersion to 4.0.1. The app reads no new or changed environment variables, so templates and values are unchanged.
+- Set appVersion to 4.0.2 (was 4.0.0-rc.0). The app reads no new or changed environment variables, so templates and values are unchanged.
+- GPP-app 4.0 now requires GPP-publicatiebank >= 3.0.1 (0.5.0-rc.0 said >= 3.0.0): GPP-publicatiebank 3.0.0 doesn't support the rechtsmiddel `ander` ("Anders / Geen") and answers it with a 422.
+- The app backend moves to .NET 10. The image's base OS changes from Debian 12 to Ubuntu 24.04; user (UID 1654) and port (8080) are unchanged.
 
 ## 0.5.0-rc.0 (2026-10-23)
 
