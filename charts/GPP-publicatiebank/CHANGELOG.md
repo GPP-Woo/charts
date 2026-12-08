@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0-rc.3 (2026-12-08)
+
+- Set appVersion to 3.0.1, a bugfix release: publications with an inspection procedure are no longer revoked a day early, inspection procedures can have "Anders / Geen" as available legal procedure, and Pillow is upgraded for security fixes (GHSA-8g5g-8vmr-9782, GHSA-5x8w-8jj5-q52h). See the [3.0.1 release notes](https://github.com/GPP-Woo/GPP-publicatiebank/blob/3.0.1/CHANGELOG.rst). The app reads no new or changed environment variables, so templates and values are unchanged.
+- On startup the app migrates its database (two migrations: new indexes on documents and publications, and the new `ander` choice for an inspection procedure's available legal procedure).
+
 ## 3.0.0-rc.2 (2026-11-20)
 
 - Security fix: nginx `1.28.2` -> `1.30.7@sha256:18414dbd...`, which fixes the reported nginx vulnerability. The image moved from `nginxinc/nginx-unprivileged` to `nginx/nginx-unprivileged` (`nginx.image.repository`); the old repository no longer receives updates and has no 1.30.7. Releases that override `nginx.image.repository` or `nginx.image.tag` must update their override themselves.
