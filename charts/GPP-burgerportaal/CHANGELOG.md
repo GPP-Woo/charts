@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0-rc.2 (2026-12-08)
+
+- Set appVersion to 5.1.0. No template or values changes.
+- The app backend moves to .NET 10 and the frontend build to Node 24.
+- An inzageprocedure can have the rechtsmiddel "ander" ("Verzet u tegen het besluit"). This needs GPP-publicatiebank >= 3.0.1; with an older publicatiebank the portal keeps working as before.
+- Fix a console error after closing the PDF viewer.
+
 ## 2.1.0-rc.1 (2026-11-16)
 
 - Set appVersion to 5.1.0-rc.1. No template or values changes.
