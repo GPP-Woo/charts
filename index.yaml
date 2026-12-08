@@ -93,6 +93,16 @@ entries:
     version: 0.1.0
   gpp-burgerportaal:
   - apiVersion: v2
+    appVersion: 5.1.0
+    created: "2026-12-08T14:56:55.04343114Z"
+    description: A helm chart for the ICATT GPP burgerportaal.
+    digest: 7ca8923fbd35f4b844f905dcef4d134fb063ee71c7af3004d2cd8134091a2612
+    name: gpp-burgerportaal
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-burgerportaal-2.1.0-rc.2/gpp-burgerportaal-2.1.0-rc.2.tgz
+    version: 2.1.0-rc.2
+  - apiVersion: v2
     appVersion: 5.1.0-rc.1
     created: "2026-11-16T14:33:14.551922279Z"
     description: A helm chart for the ICATT GPP burgerportaal.
@@ -2211,4 +2221,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-08T14:39:19.263170421Z"
+generated: "2026-12-08T14:56:55.04363686Z"
