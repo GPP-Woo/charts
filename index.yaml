@@ -656,6 +656,37 @@ entries:
   gpp-stack:
   - apiVersion: v2
     appVersion: 1.0.1
+    created: "2026-12-08T15:43:09.677446686Z"
+    dependencies:
+    - condition: openzaak.enabled
+      name: openzaak
+      repository: https://maykinmedia.github.io/charts/
+      version: 1.16.0
+    - condition: gpp-app.enabled
+      name: gpp-app
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.5.0-rc.1
+    - condition: gpp-publicatiebank.enabled
+      name: gpp-publicatiebank
+      repository: https://GPP-Woo.github.io/charts
+      version: 3.0.0-rc.3
+    - condition: gpp-burgerportaal.enabled
+      name: gpp-burgerportaal
+      repository: https://GPP-Woo.github.io/charts
+      version: 2.1.0-rc.2
+    - condition: gpp-zoeken.enabled
+      name: gpp-zoeken
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.4.0-rc.3
+    description: An umbrella chart for the GPP stack
+    digest: 57baf9a6daf3f27875d0837c813b261a2d58a5ee5d1ea8f6ab7fcdb261fba5e1
+    name: gpp-stack
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-stack-0.4.0-rc.8/gpp-stack-0.4.0-rc.8.tgz
+    version: 0.4.0-rc.8
+  - apiVersion: v2
+    appVersion: 1.0.1
     created: "2026-11-20T15:20:55.905518051Z"
     dependencies:
     - condition: openzaak.enabled
@@ -842,7 +873,7 @@ entries:
     version: 0.4.0-rc.4
   - apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-10-26T12:15:47.250907468Z"
+    created: "2026-10-16T14:20:46.121221564Z"
     dependencies:
     - condition: openzaak.enabled
       name: openzaak
@@ -865,7 +896,7 @@ entries:
       repository: https://GPP-Woo.github.io/charts
       version: 0.3.1
     description: An umbrella chart for the GPP stack
-    digest: 0ec78550413c33f77caebac05aa8065e4b8d34649be9064f9be2a340e3701a59
+    digest: a1bede463e2c21950f1dd328f3a3e1612861333d9d929d6872177c4d8cd9ffe9
     name: gpp-stack
     type: application
     urls:
@@ -904,7 +935,7 @@ entries:
     version: 0.4.0-rc.3
   - apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-10-16T14:20:46.121221564Z"
+    created: "2026-10-26T12:15:47.250907468Z"
     dependencies:
     - condition: openzaak.enabled
       name: openzaak
@@ -927,7 +958,7 @@ entries:
       repository: https://GPP-Woo.github.io/charts
       version: 0.3.1
     description: An umbrella chart for the GPP stack
-    digest: a1bede463e2c21950f1dd328f3a3e1612861333d9d929d6872177c4d8cd9ffe9
+    digest: 0ec78550413c33f77caebac05aa8065e4b8d34649be9064f9be2a340e3701a59
     name: gpp-stack
     type: application
     urls:
@@ -2231,4 +2262,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-08T15:13:47.04678989Z"
+generated: "2026-12-08T15:43:09.677857912Z"
