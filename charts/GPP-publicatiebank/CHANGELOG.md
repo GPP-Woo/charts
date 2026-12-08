@@ -3,7 +3,7 @@
 ## 3.0.0-rc.3 (2026-12-08)
 
 - Set appVersion to 3.0.1, a bugfix release: publications with an inspection procedure are no longer revoked a day early, inspection procedures can have "Anders / Geen" as available legal procedure, and Pillow is upgraded for security fixes (GHSA-8g5g-8vmr-9782, GHSA-5x8w-8jj5-q52h). See the [3.0.1 release notes](https://github.com/GPP-Woo/GPP-publicatiebank/blob/3.0.1/CHANGELOG.rst). The app reads no new or changed environment variables, so templates and values are unchanged.
-- On startup the app migrates its database (two migrations: new indexes on `laatst_gewijzigd_datum` for documents, publications and topics, and the new `ander` choice for an inspection procedure's available legal procedure).
+- On startup the app migrates its database (two migrations: new indexes for documents, publications and topics, and the new `ander` choice for an inspection procedure's available legal procedure).
 
 ## 3.0.0-rc.2 (2026-11-20)
 
