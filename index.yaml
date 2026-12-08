@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   gpp-app:
   - apiVersion: v2
+    appVersion: 4.0.2
+    created: "2026-12-08T15:13:47.046700014Z"
+    description: A helm chart for the ICATT GPP app.
+    digest: 12f45922c21ec65bca35f022c44f739d05a5a5f8b239fe4d523c12828fbe883d
+    name: gpp-app
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-app-0.5.0-rc.1/gpp-app-0.5.0-rc.1.tgz
+    version: 0.5.0-rc.1
+  - apiVersion: v2
     appVersion: 4.0.0-rc.0
     created: "2026-10-26T10:03:11.226969765Z"
     description: A helm chart for the ICATT GPP app.
@@ -2221,4 +2231,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-08T14:56:55.04363686Z"
+generated: "2026-12-08T15:13:47.04678989Z"
