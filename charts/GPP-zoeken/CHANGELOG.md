@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-rc.4 (2026-12-09)
+
+- Security fix: Elasticsearch `8.19.25` -> `8.19.26` (`eck-elasticsearch.version`), which fixes CVE-2026-114938 (Java4Shell) by bundling JDK 27.0.1.1+4 ([Elastic advisory](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability)).
+- Removed the `ES_JAVA_OPTS: "-XX:-UseBASE64Intrinsics"` mitigation from the default `eck-elasticsearch` nodeSet (added in 0.4.0-rc.3); 8.19.26 no longer needs it. The default nodeSet sets no `env` again. ECK rolls the Elasticsearch pods once, for both changes together. Releases that override `eck-elasticsearch.nodeSets` and added the flag themselves can drop it too, unless they pin an older Elasticsearch `version`.
+- No other template or values changes; the eck-operator (3.3.2) and eck-elasticsearch (0.18.2) charts are unchanged.
+
 ## 0.4.0-rc.3 (2026-11-20)
 
 - Security mitigation for CVE-2026-114938 (Java4Shell), an RCE in the JDK bundled with Elasticsearch 7.17.3 and later ([Elastic advisory](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability)). The default `eck-elasticsearch` nodeSet now sets `ES_JAVA_OPTS: "-XX:-UseBASE64Intrinsics"` on the `elasticsearch` container, Elastic's documented workaround. ECK rolls the Elasticsearch pods to apply it. Only x86-64 nodes with AVX512_VBMI (Intel Ice Lake and later, AMD Zen 4 and later) are vulnerable; on other nodes the flag is harmless. Releases that override `eck-elasticsearch.nodeSets` replace the whole list and must add the flag to each nodeSet themselves (append it to an existing `ES_JAVA_OPTS`, don't add a second one).
