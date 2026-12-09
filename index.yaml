@@ -1754,6 +1754,34 @@ entries:
   gpp-zoeken:
   - apiVersion: v2
     appVersion: 2.2.2
+    created: "2026-12-09T10:21:19.310364674Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.7
+    - condition: eck-operator.enabled
+      name: eck-operator
+      repository: https://helm.elastic.co
+      tags:
+      - eck-operator
+      version: 3.3.2
+    - condition: eck-elasticsearch.enabled
+      name: eck-elasticsearch
+      repository: https://helm.elastic.co
+      tags:
+      - eck-elasticsearch
+      version: 0.18.2
+    description: Een zoek-component die voorziet in een "Openbare documenten"-index.
+    digest: 054b2da183c0afdae4d34aa204cd2bf6007e88ffbbdb9778af63da7003acf317
+    name: gpp-zoeken
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.4.0/gpp-zoeken-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: 2.2.2
     created: "2026-11-20T14:43:08.063640724Z"
     dependencies:
     - name: redis
@@ -2278,4 +2306,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-09T10:20:28.166970463Z"
+generated: "2026-12-09T10:21:19.310708491Z"
