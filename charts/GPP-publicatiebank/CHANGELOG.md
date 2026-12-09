@@ -3,6 +3,7 @@
 ## 3.0.0-rc.4 (2026-12-09)
 
 - Security fix: nginx `1.30.7` -> `1.30.8@sha256:dbd5e3eb...` (`nginx.image.tag`). nginx 1.30.8 fixes CVE-2026-132779 (excessive CPU usage with `ssl_early_data`) and a CPU hog with SSL connections to backends. The chart's nginx serves plain HTTP and is not affected by either, but the image is rebuilt on an updated base. Releases that override `nginx.image.tag` must update their override themselves.
+- Redis `8.0.6` -> `8.2.13@sha256:6958cfe3...` (`redis.image.tag`). The 8.0 line no longer receives fixes: the security release of 2026-12-08 (ACL: commands of a deleted or de-authenticated user ran as `default`) shipped for 8.2 and later only. With `auth.enabled: false` this chart is not affected by that fix, but 8.2 is the oldest supported line. Redis persistence is enabled: 8.2 loads the data written by 8.0, but 8.0 cannot load data written by 8.2, so rolling back to an older chart means starting with an empty Redis. Releases that override `redis.image.tag` must update their override themselves.
 
 ## 3.0.0-rc.3 (2026-12-08)
 
