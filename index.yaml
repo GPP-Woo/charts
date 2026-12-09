@@ -692,6 +692,37 @@ entries:
   gpp-stack:
   - apiVersion: v2
     appVersion: 1.0.1
+    created: "2026-12-09T11:29:36.796390515Z"
+    dependencies:
+    - condition: openzaak.enabled
+      name: openzaak
+      repository: https://maykinmedia.github.io/charts/
+      version: 1.16.0
+    - condition: gpp-app.enabled
+      name: gpp-app
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.5.0
+    - condition: gpp-publicatiebank.enabled
+      name: gpp-publicatiebank
+      repository: https://GPP-Woo.github.io/charts
+      version: 3.0.0
+    - condition: gpp-burgerportaal.enabled
+      name: gpp-burgerportaal
+      repository: https://GPP-Woo.github.io/charts
+      version: 2.1.0
+    - condition: gpp-zoeken.enabled
+      name: gpp-zoeken
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.4.0
+    description: An umbrella chart for the GPP stack
+    digest: 6332144aafb1c438a13c61d6a2545103a4f1edfd4bce2be7f774357c6cee6a05
+    name: gpp-stack
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-stack-0.5.0/gpp-stack-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
+    appVersion: 1.0.1
     created: "2026-12-08T15:43:09.677446686Z"
     dependencies:
     - condition: openzaak.enabled
@@ -909,37 +940,6 @@ entries:
     version: 0.4.0-rc.4
   - apiVersion: v2
     appVersion: 1.0.1
-    created: "2026-10-16T14:20:46.121221564Z"
-    dependencies:
-    - condition: openzaak.enabled
-      name: openzaak
-      repository: https://maykinmedia.github.io/charts/
-      version: 1.15.0
-    - condition: gpp-app.enabled
-      name: gpp-app
-      repository: https://GPP-Woo.github.io/charts
-      version: 0.4.0
-    - condition: gpp-publicatiebank.enabled
-      name: gpp-publicatiebank
-      repository: https://GPP-Woo.github.io/charts
-      version: 2.6.0
-    - condition: gpp-burgerportaal.enabled
-      name: gpp-burgerportaal
-      repository: https://GPP-Woo.github.io/charts
-      version: 2.0.2
-    - condition: gpp-zoeken.enabled
-      name: gpp-zoeken
-      repository: https://GPP-Woo.github.io/charts
-      version: 0.3.1
-    description: An umbrella chart for the GPP stack
-    digest: a1bede463e2c21950f1dd328f3a3e1612861333d9d929d6872177c4d8cd9ffe9
-    name: gpp-stack
-    type: application
-    urls:
-    - https://github.com/GPP-Woo/charts/releases/download/gpp-stack-0.4.0-rc.3/gpp-stack-0.4.0-rc.3.tgz
-    version: 0.4.0-rc.3
-  - apiVersion: v2
-    appVersion: 1.0.1
     created: "2026-10-26T11:01:26.058063284Z"
     dependencies:
     - condition: openzaak.enabled
@@ -995,6 +995,37 @@ entries:
       version: 0.3.1
     description: An umbrella chart for the GPP stack
     digest: 0ec78550413c33f77caebac05aa8065e4b8d34649be9064f9be2a340e3701a59
+    name: gpp-stack
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-stack-0.4.0-rc.3/gpp-stack-0.4.0-rc.3.tgz
+    version: 0.4.0-rc.3
+  - apiVersion: v2
+    appVersion: 1.0.1
+    created: "2026-10-16T14:20:46.121221564Z"
+    dependencies:
+    - condition: openzaak.enabled
+      name: openzaak
+      repository: https://maykinmedia.github.io/charts/
+      version: 1.15.0
+    - condition: gpp-app.enabled
+      name: gpp-app
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.4.0
+    - condition: gpp-publicatiebank.enabled
+      name: gpp-publicatiebank
+      repository: https://GPP-Woo.github.io/charts
+      version: 2.6.0
+    - condition: gpp-burgerportaal.enabled
+      name: gpp-burgerportaal
+      repository: https://GPP-Woo.github.io/charts
+      version: 2.0.2
+    - condition: gpp-zoeken.enabled
+      name: gpp-zoeken
+      repository: https://GPP-Woo.github.io/charts
+      version: 0.3.1
+    description: An umbrella chart for the GPP stack
+    digest: a1bede463e2c21950f1dd328f3a3e1612861333d9d929d6872177c4d8cd9ffe9
     name: gpp-stack
     type: application
     urls:
@@ -2326,4 +2357,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-09T10:45:26.824141909Z"
+generated: "2026-12-09T11:29:36.796765792Z"
