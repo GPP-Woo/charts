@@ -343,7 +343,7 @@ nginx:
     pullPolicy: IfNotPresent
     # Pinned to the latest nginx stable release with an immutable digest.
     # The `<version>@<digest>` form keeps the ref reproducible and lets Renovate update both.
-    tag: "1.30.7@sha256:18414dbd7b0e5664ff8774fdbc0a09446019b9a0ff3e451cf56e500bda74afdc"
+    tag: "1.30.8@sha256:dbd5e3ebee456ec6a12ad61adff2aa401212f4d943b0b6f49a8025ccacf1ce71"
   existingConfigmap: null
   config:
     # -- Proxy connection timeout in seconds. How long nginx waits to establish a connection with the backend.
@@ -394,6 +394,6 @@ redis:
   image:
     registry: docker.io  # Docker registry for Redis image
     repository: redis  # Official Redis image (migrated from Bitnami)
-    # Pinned to an exact patch with immutable digest (redis:8.0.6, linux multi-arch manifest list).
+    # Pinned to an exact patch with immutable digest (redis:8.2.13, linux multi-arch manifest list).
     # The `<version>@<digest>` form lets Renovate update both the version and the digest.
-    tag: "8.0.6@sha256:ae471bdc20de180beed36e347d170ec0bdf8faa327959ea1f24692f22b05b955"
+    tag: "8.2.13@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15"
