@@ -255,6 +255,22 @@ entries:
   gpp-publicatiebank:
   - apiVersion: v2
     appVersion: 3.0.1
+    created: "2026-12-09T10:20:28.166723908Z"
+    dependencies:
+    - name: redis
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - redis
+      version: 22.0.7
+    description: Een registratie die voorziet in de "Openbare Documenten opslag"-functionaliteiten
+    digest: 3cb26179148bb63c26ff09a3d35b654127cdc3f56b2f6b8fbcd6025f0f18a4c3
+    name: gpp-publicatiebank
+    type: application
+    urls:
+    - https://github.com/GPP-Woo/charts/releases/download/gpp-publicatiebank-3.0.0/gpp-publicatiebank-3.0.0.tgz
+    version: 3.0.0
+  - apiVersion: v2
+    appVersion: 3.0.1
     created: "2026-12-08T14:39:19.262860117Z"
     dependencies:
     - name: redis
@@ -2262,4 +2278,4 @@ entries:
     urls:
     - https://github.com/GPP-Woo/charts/releases/download/gpp-zoeken-0.2.0/gpp-zoeken-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-08T15:43:09.677857912Z"
+generated: "2026-12-09T10:20:28.166970463Z"
