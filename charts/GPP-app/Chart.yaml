@@ -5,6 +5,6 @@ description: A helm chart for the ICATT GPP app.
 type: application
 
 # Chart version 
-version: 0.5.0-rc.1
+version: 0.5.0
 appVersion: 4.0.2
 
