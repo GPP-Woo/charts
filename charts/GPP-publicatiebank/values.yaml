@@ -343,7 +343,7 @@ nginx:
     pullPolicy: IfNotPresent
     # Pinned to the latest nginx stable release with an immutable digest.
     # The `<version>@<digest>` form keeps the ref reproducible and lets Renovate update both.
-    tag: "1.30.7@sha256:18414dbd7b0e5664ff8774fdbc0a09446019b9a0ff3e451cf56e500bda74afdc"
+    tag: "1.30.8@sha256:dbd5e3ebee456ec6a12ad61adff2aa401212f4d943b0b6f49a8025ccacf1ce71"
   existingConfigmap: null
   config:
     # -- Proxy connection timeout in seconds. How long nginx waits to establish a connection with the backend.

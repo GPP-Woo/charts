@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0-rc.4 (2026-12-09)
+
+- Security fix: nginx `1.30.7` -> `1.30.8@sha256:dbd5e3eb...` (`nginx.image.tag`). nginx 1.30.8 fixes CVE-2026-132779 (excessive CPU usage with `ssl_early_data`) and a CPU hog with SSL connections to backends. The chart's nginx serves plain HTTP and is not affected by either, but the image is rebuilt on an updated base. Releases that override `nginx.image.tag` must update their override themselves.
+
 ## 3.0.0-rc.3 (2026-12-08)
 
 - Set appVersion to 3.0.1, a bugfix release: publications with an inspection procedure are no longer revoked a day early, inspection procedures can have "Anders / Geen" as available legal procedure, and Pillow is upgraded for security fixes (GHSA-8g5g-8vmr-9782, GHSA-5x8w-8jj5-q52h). See the [3.0.1 release notes](https://github.com/GPP-Woo/GPP-publicatiebank/blob/3.0.1/CHANGELOG.rst). The app reads no new or changed environment variables, so templates and values are unchanged.
