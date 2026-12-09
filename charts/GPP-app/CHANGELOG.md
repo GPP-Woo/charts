@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (2026-12-09)
+
+- Final release of the 0.5.0 line: everything from 0.5.0-rc.0 to 0.5.0-rc.1 below. No changes since 0.5.0-rc.1.
+- Requires GPP-publicatiebank >= 3.0.1 (chart 3.0.0).
+
 ## 0.5.0-rc.1 (2026-12-08)
 
 - Set appVersion to 4.0.2 (was 4.0.0-rc.0). The app reads no new or changed environment variables, so templates and values are unchanged.
