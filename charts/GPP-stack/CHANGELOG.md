@@ -45,7 +45,8 @@ Changes since 0.4.0-rc.8:
     above.
   - The GPP-zoeken index Job's pod template changes; under Argo CD see 0.4.0-rc.3.
   - Releases that override `gpp-zoeken.eck-elasticsearch.nodeSets` and added the
-    `-XX:-UseBASE64Intrinsics` flag (0.4.0-rc.7) can drop it.
+    `-XX:-UseBASE64Intrinsics` flag (0.4.0-rc.7) can drop it only after upgrading Elasticsearch
+    to 8.19.26 or later. Keep the flag if `gpp-zoeken.eck-elasticsearch.version` pins an older version.
   - Redis data written by 8.2 can't be read by 8.0: rolling GPP-publicatiebank or GPP-zoeken back
     to an older chart means starting with an empty Redis. Open Zaak's Redis has no persistence.
 - Upgrade notes, from 0.4.0-rc.8: no values changes to make. Every GPP pod rolls (the
