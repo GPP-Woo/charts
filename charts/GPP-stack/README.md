@@ -1,6 +1,6 @@
 # gpp-stack
 
-![Version: 0.4.0-rc.8](https://img.shields.io/badge/Version-0.4.0--rc.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.1](https://img.shields.io/badge/AppVersion-1.0.1-informational?style=flat-square)
+![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.0.1](https://img.shields.io/badge/AppVersion-1.0.1-informational?style=flat-square)
 
 An umbrella chart for the GPP stack
 
@@ -8,10 +8,10 @@ An umbrella chart for the GPP stack
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://GPP-Woo.github.io/charts | gpp-app | 0.5.0-rc.1 |
-| https://GPP-Woo.github.io/charts | gpp-burgerportaal | 2.1.0-rc.2 |
-| https://GPP-Woo.github.io/charts | gpp-publicatiebank | 3.0.0-rc.3 |
-| https://GPP-Woo.github.io/charts | gpp-zoeken | 0.4.0-rc.3 |
+| https://GPP-Woo.github.io/charts | gpp-app | 0.5.0 |
+| https://GPP-Woo.github.io/charts | gpp-burgerportaal | 2.1.0 |
+| https://GPP-Woo.github.io/charts | gpp-publicatiebank | 3.0.0 |
+| https://GPP-Woo.github.io/charts | gpp-zoeken | 0.4.0 |
 | https://maykinmedia.github.io/charts/ | openzaak | 1.16.0 |
 
 ## Values
@@ -32,7 +32,7 @@ An umbrella chart for the GPP stack
 | gpp-zoeken.eck-operator.nameOverride | string | `"gpp-zoeken-eck-operator"` |  |
 | gpp-zoeken.enabled | bool | `true` |  |
 | gpp-zoeken.redis.nameOverride | string | `"gpp-zoeken-redis"` |  |
-| gpp-zoeken.worker.livenessProbe.enabled | bool | `true` | Enable the Celery worker livenessProbe. The command and timings come from the GPP-zoeken subchart (`celery inspect active` against `woo_search.celery`, fixed in chart 0.4.0-rc.2). |
+| gpp-zoeken.worker.livenessProbe.enabled | bool | `true` | Enable the Celery worker livenessProbe. The command and timings come from the GPP-zoeken subchart (`celery inspect active` against `woo_search.celery`, fixed in chart 0.4.0). |
 | openzaak.affinity | object | `{}` |  |
 | openzaak.autoscaling.enabled | bool | `false` |  |
 | openzaak.autoscaling.maxReplicas | int | `100` |  |
@@ -109,7 +109,7 @@ An umbrella chart for the GPP stack
 | openzaak.nginx.existingConfigmap | string | `nil` | mount existing nginx vhost config |
 | openzaak.nginx.image.pullPolicy | string | `"IfNotPresent"` |  |
 | openzaak.nginx.image.repository | string | `"nginx/nginx-unprivileged"` |  |
-| openzaak.nginx.image.tag | string | `"1.30.7@sha256:18414dbd7b0e5664ff8774fdbc0a09446019b9a0ff3e451cf56e500bda74afdc"` |  |
+| openzaak.nginx.image.tag | string | `"1.30.8@sha256:dbd5e3ebee456ec6a12ad61adff2aa401212f4d943b0b6f49a8025ccacf1ce71"` |  |
 | openzaak.nginx.livenessProbe.failureThreshold | int | `3` |  |
 | openzaak.nginx.livenessProbe.initialDelaySeconds | int | `60` |  |
 | openzaak.nginx.livenessProbe.periodSeconds | int | `10` |  |
@@ -152,7 +152,7 @@ An umbrella chart for the GPP stack
 | openzaak.redis.auth.enabled | bool | `false` |  |
 | openzaak.redis.image.registry | string | `"docker.io"` |  |
 | openzaak.redis.image.repository | string | `"redis"` |  |
-| openzaak.redis.image.tag | string | `"8.0.6@sha256:ae471bdc20de180beed36e347d170ec0bdf8faa327959ea1f24692f22b05b955"` |  |
+| openzaak.redis.image.tag | string | `"8.2.13@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15"` |  |
 | openzaak.redis.master.persistence.enabled | bool | `false` |  |
 | openzaak.redis.master.resources.requests.cpu | string | `"10m"` |  |
 | openzaak.redis.master.resources.requests.memory | string | `"20Mi"` |  |
@@ -460,7 +460,7 @@ An umbrella chart for the GPP stack
 | gpp-publicatiebank.nginx.existingConfigmap | string | `nil` |  |
 | gpp-publicatiebank.nginx.image.pullPolicy | string | `"IfNotPresent"` |  |
 | gpp-publicatiebank.nginx.image.repository | string | `"nginx/nginx-unprivileged"` |  |
-| gpp-publicatiebank.nginx.image.tag | string | `"1.30.7@sha256:18414dbd7b0e5664ff8774fdbc0a09446019b9a0ff3e451cf56e500bda74afdc"` |  |
+| gpp-publicatiebank.nginx.image.tag | string | `"1.30.8@sha256:dbd5e3ebee456ec6a12ad61adff2aa401212f4d943b0b6f49a8025ccacf1ce71"` |  |
 | gpp-publicatiebank.nginx.livenessProbe | object | `{}` |  |
 | gpp-publicatiebank.nginx.podLabels | object | `{}` |  |
 | gpp-publicatiebank.nginx.readinessProbe | object | `{}` |  |
@@ -494,7 +494,7 @@ An umbrella chart for the GPP stack
 | gpp-publicatiebank.readinessProbe.timeoutSeconds | int | `5` |  |
 | gpp-publicatiebank.redis.architecture | string | `"standalone"` |  |
 | gpp-publicatiebank.redis.auth.enabled | bool | `false` |  |
-| gpp-publicatiebank.redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.0.6@sha256:ae471bdc20de180beed36e347d170ec0bdf8faa327959ea1f24692f22b05b955"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
+| gpp-publicatiebank.redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.2.13@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
 | gpp-publicatiebank.redis.master.persistence.enabled | bool | `true` |  |
 | gpp-publicatiebank.redis.master.persistence.size | string | `"8Gi"` |  |
 | gpp-publicatiebank.redis.master.persistence.storageClass | string | `""` |  |
@@ -609,8 +609,6 @@ An umbrella chart for the GPP stack
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].config."node.store.allow_mmap" | bool | `false` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].count | int | `1` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].name | string | `"default"` |  |
-| gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].name | string | `"ES_JAVA_OPTS"` |  |
-| gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].value | string | `"-XX:-UseBASE64Intrinsics"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].name | string | `"elasticsearch"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.limits.memory | string | `"2Gi"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.requests.memory | string | `"2Gi"` |  |
@@ -618,7 +616,7 @@ An umbrella chart for the GPP stack
 | gpp-zoeken.eck-elasticsearch.secureSettings | list | `[]` |  |
 | gpp-zoeken.eck-elasticsearch.transport | object | `{}` |  |
 | gpp-zoeken.eck-elasticsearch.updateStrategy | object | `{}` |  |
-| gpp-zoeken.eck-elasticsearch.version | string | `"8.19.25"` |  |
+| gpp-zoeken.eck-elasticsearch.version | string | `"8.19.26"` |  |
 | gpp-zoeken.eck-elasticsearch.volumeClaimDeletePolicy | string | `""` |  |
 | gpp-zoeken.eck-operator.affinity | object | `{}` |  |
 | gpp-zoeken.eck-operator.automountServiceAccountToken | bool | `true` |  |
@@ -777,7 +775,7 @@ An umbrella chart for the GPP stack
 | gpp-zoeken.readinessProbe.timeoutSeconds | int | `5` |  |
 | gpp-zoeken.redis.architecture | string | `"standalone"` |  |
 | gpp-zoeken.redis.auth.enabled | bool | `false` |  |
-| gpp-zoeken.redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.0.6@sha256:ae471bdc20de180beed36e347d170ec0bdf8faa327959ea1f24692f22b05b955"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
+| gpp-zoeken.redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.2.13@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
 | gpp-zoeken.redis.master.persistence.enabled | bool | `true` |  |
 | gpp-zoeken.redis.master.persistence.size | string | `"8Gi"` |  |
 | gpp-zoeken.redis.master.persistence.storageClass | string | `""` |  |
