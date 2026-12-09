@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 (2026-12-09)
+
+- Final release of the 2.1.0 line: everything from 2.1.0-rc.0 to 2.1.0-rc.2 below. No changes since 2.1.0-rc.2.
+- The rechtsmiddel "ander" needs GPP-publicatiebank >= 3.0.1 (chart 3.0.0).
+
 ## 2.1.0-rc.2 (2026-12-08)
 
 - Set appVersion to 5.1.0. No template or values changes.
