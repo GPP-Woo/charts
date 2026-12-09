@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.4.0-rc.4 (2026-12-09)
+## 0.4.0 (2026-12-09)
 
+- Final release of the 0.4.0 line: everything from 0.4.0-rc.0 to 0.4.0-rc.3 below, plus the changes listed here.
 - Security fix: Elasticsearch `8.19.25` -> `8.19.26` (`eck-elasticsearch.version`), which fixes CVE-2026-114938 (Java4Shell) by bundling JDK 27.0.1.1+4 ([Elastic advisory](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability)).
 - Removed the `ES_JAVA_OPTS: "-XX:-UseBASE64Intrinsics"` mitigation from the default `eck-elasticsearch` nodeSet (added in 0.4.0-rc.3); 8.19.26 no longer needs it. The default nodeSet sets no `env` again. ECK rolls the Elasticsearch pods once, for both changes together. Releases that override `eck-elasticsearch.nodeSets` and added the flag themselves can drop it too, unless they pin an older Elasticsearch `version`.
 - Redis `8.0.6` -> `8.2.13@sha256:6958cfe3...` (`redis.image.tag`). The 8.0 line no longer receives fixes: the security release of 2026-12-08 (ACL: commands of a deleted or de-authenticated user ran as `default`) shipped for 8.2 and later only. With `auth.enabled: false` this chart is not affected by that fix, but 8.2 is the oldest supported line. Redis persistence is enabled: 8.2 loads the data written by 8.0, but 8.0 cannot load data written by 8.2, so rolling back to an older chart means starting with an empty Redis. Releases that override `redis.image.tag` must update their override themselves.
