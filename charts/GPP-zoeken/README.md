@@ -1,6 +1,6 @@
 # gpp-zoeken
 
-![Version: 0.4.0-rc.3](https://img.shields.io/badge/Version-0.4.0--rc.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.2.2](https://img.shields.io/badge/AppVersion-2.2.2-informational?style=flat-square)
+![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.2.2](https://img.shields.io/badge/AppVersion-2.2.2-informational?style=flat-square)
 
 Een zoek-component die voorziet in een "Openbare documenten"-index.
 
@@ -44,8 +44,6 @@ Een zoek-component die voorziet in een "Openbare documenten"-index.
 | eck-elasticsearch.nodeSets[0].config."node.store.allow_mmap" | bool | `false` |  |
 | eck-elasticsearch.nodeSets[0].count | int | `1` |  |
 | eck-elasticsearch.nodeSets[0].name | string | `"default"` |  |
-| eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].name | string | `"ES_JAVA_OPTS"` |  |
-| eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].value | string | `"-XX:-UseBASE64Intrinsics"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].name | string | `"elasticsearch"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.limits.memory | string | `"2Gi"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.requests.memory | string | `"2Gi"` |  |
@@ -53,7 +51,7 @@ Een zoek-component die voorziet in een "Openbare documenten"-index.
 | eck-elasticsearch.secureSettings | list | `[]` |  |
 | eck-elasticsearch.transport | object | `{}` |  |
 | eck-elasticsearch.updateStrategy | object | `{}` |  |
-| eck-elasticsearch.version | string | `"8.19.25"` |  |
+| eck-elasticsearch.version | string | `"8.19.26"` |  |
 | eck-elasticsearch.volumeClaimDeletePolicy | string | `""` |  |
 | eck-operator.affinity | object | `{}` |  |
 | eck-operator.automountServiceAccountToken | bool | `true` |  |
@@ -213,7 +211,7 @@ Een zoek-component die voorziet in een "Openbare documenten"-index.
 | readinessProbe.timeoutSeconds | int | `5` |  |
 | redis.architecture | string | `"standalone"` |  |
 | redis.auth.enabled | bool | `false` |  |
-| redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.0.6@sha256:ae471bdc20de180beed36e347d170ec0bdf8faa327959ea1f24692f22b05b955"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
+| redis.image | object | `{"registry":"docker.io","repository":"redis","tag":"8.2.13@sha256:6958cfe3442d4b115602fcba225504639ce0044f8839dd7f0923220ce9acfc15"}` | Redis image configuration - Migration from Bitnami to official Redis image         |
 | redis.master.persistence.enabled | bool | `true` |  |
 | redis.master.persistence.size | string | `"8Gi"` |  |
 | redis.master.persistence.storageClass | string | `""` |  |
