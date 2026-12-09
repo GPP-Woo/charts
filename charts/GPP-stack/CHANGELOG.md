@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.5.0 (2026-12-09)
+
+First final release since 0.3.3; it replaces the 0.4.0-rc line, which gets no final
+0.4.0. It ships GPP-publicatiebank 3.0, GPP-app 4.0 and Open Zaak 1.31, and every GPP
+subchart in it is a final release.
+
+| Component | 0.3.3 | 0.5.0 |
+| --- | --- | --- |
+| openzaak chart (Open Zaak image) | 1.13.1 (1.26.0) | 1.16.0 (`1.31.2`, set by the umbrella) |
+| gpp-app chart (app) | 0.3.2 (3.1.0) | 0.5.0 (4.0.2) |
+| gpp-publicatiebank chart (app) | 2.2.0 (2.1.0) | 3.0.0 (3.0.1) |
+| gpp-burgerportaal chart (app) | 2.0.2 (5.0.0) | 2.1.0 (5.1.0) |
+| gpp-zoeken chart (app) | 0.2.7 (2.2.0) | 0.4.0 (2.2.2) |
+| Elasticsearch | 8.19.12 | 8.19.26 |
+| nginx (Open Zaak, GPP-publicatiebank) | `stable` | `1.30.8` |
+| Redis (all) | `8.0` | `8.2.13` |
+
+Changes since 0.4.0-rc.8:
+
+- Bumped GPP-zoeken to 0.4.0 ([#125]) (`appVersion` unchanged, 2.2.2): Elasticsearch 8.19.25 ->
+  8.19.26, which fixes CVE-2026-114938 (Java4Shell). The `ES_JAVA_OPTS: "-XX:-UseBASE64Intrinsics"`
+  mitigation from 0.4.0-rc.7 is removed again; ECK rolls the Elasticsearch pods once.
+- Bumped GPP-publicatiebank to 3.0.0 ([#124]) (`appVersion` unchanged, 3.0.1): nginx 1.30.7 ->
+  1.30.8 (CVE-2026-132779; the chart's plain-HTTP nginx is not affected).
+- Bumped GPP-app to 0.5.0 ([#126]) and GPP-burgerportaal to 2.1.0 ([#127]): the final releases of
+  0.5.0-rc.1 and 2.1.0-rc.2, without changes.
+- Open Zaak's nginx `openzaak.nginx.image.tag` `1.30.7` -> `1.30.8@sha256:dbd5e3eb...`, the same as
+  GPP-publicatiebank.
+- Redis `8.0.6` -> `8.2.13@sha256:6958cfe3...` in every component: GPP-publicatiebank and
+  GPP-zoeken through their subcharts, Open Zaak through `openzaak.redis.image.tag`. The 8.0 line
+  no longer receives fixes; 8.2 is the oldest supported line. Every Redis in the stack runs
+  without authentication, so the ACL fix in Redis' 2026-12-08 security release doesn't apply.
+- Unchanged: the openzaak chart stays on 1.16.0 (1.16.1 is still a release candidate), so the
+  `openzaak.image.tag: 1.31.2` override stays. The ECK operator (3.3.2) and eck-elasticsearch
+  (0.18.2) charts are unchanged.
+- Upgrade notes, from 0.3.x (details in the 0.4.0-rc entries below):
+  - GPP-publicatiebank 3.0 is a major release with manual steps in GPP-publicatiebank and Open
+    Zaak: document uploads fail until the Catalogi API is configured (0.4.0-rc.4). Move GPP-app
+    to 4.0 only together with GPP-publicatiebank >= 3.0.1 (0.4.0-rc.8).
+  - The openzaak chart needs an Open Zaak image >= 1.30.0 (0.4.0-rc.1). After the move to Open
+    Zaak 1.31, run the read-only `detect_overwritten_documents` management command (0.4.0-rc.4).
+  - A values file that pins a component's `image.tag` keeps that pin and overrides the versions
+    above.
+  - The GPP-zoeken index Job's pod template changes; under Argo CD see 0.4.0-rc.3.
+  - Releases that override `gpp-zoeken.eck-elasticsearch.nodeSets` and added the
+    `-XX:-UseBASE64Intrinsics` flag (0.4.0-rc.7) can drop it.
+  - Redis data written by 8.2 can't be read by 8.0: rolling GPP-publicatiebank or GPP-zoeken back
+    to an older chart means starting with an empty Redis. Open Zaak's Redis has no persistence.
+- Upgrade notes, from 0.4.0-rc.8: no values changes to make. Every GPP pod rolls (the
+  `helm.sh/chart` label changes), as do Redis, Open Zaak's nginx and Elasticsearch (new
+  images); Open Zaak's other pods don't change.
+
+[#124]: https://github.com/GPP-Woo/charts/pull/124
+[#125]: https://github.com/GPP-Woo/charts/pull/125
+[#126]: https://github.com/GPP-Woo/charts/pull/126
+[#127]: https://github.com/GPP-Woo/charts/pull/127
+
 ## 0.4.0-rc.8 (2026-12-08)
 
 - Bumped GPP-app to 0.5.0-rc.1 ([#121]) (`appVersion` 4.0.2, was 4.0.0-rc.0): the rechtsmiddel
