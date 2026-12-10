@@ -1,6 +1,6 @@
 # gpp-zoeken
 
-![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.2.2](https://img.shields.io/badge/AppVersion-2.2.2-informational?style=flat-square)
+![Version: 0.4.1](https://img.shields.io/badge/Version-0.4.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.2.2](https://img.shields.io/badge/AppVersion-2.2.2-informational?style=flat-square)
 
 Een zoek-component die voorziet in een "Openbare documenten"-index.
 
@@ -44,6 +44,8 @@ Een zoek-component die voorziet in een "Openbare documenten"-index.
 | eck-elasticsearch.nodeSets[0].config."node.store.allow_mmap" | bool | `false` |  |
 | eck-elasticsearch.nodeSets[0].count | int | `1` |  |
 | eck-elasticsearch.nodeSets[0].name | string | `"default"` |  |
+| eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].name | string | `"AWS_EC2_METADATA_DISABLED"` |  |
+| eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].value | string | `"true"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].name | string | `"elasticsearch"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.limits.memory | string | `"2Gi"` |  |
 | eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.requests.memory | string | `"2Gi"` |  |

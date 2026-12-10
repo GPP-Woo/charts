@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (2026-12-10)
+
+- Set `AWS_EC2_METADATA_DISABLED: "true"` on the `elasticsearch` container of the default `eck-elasticsearch` nodeSet. Elasticsearch's built-in S3 repository module asks the AWS SDK for a default region once at every start, also when no S3 repository is configured (`S3RepositoryPlugin.getDefaultRegion()` in 8.19.25 and 8.19.26). Outside AWS the SDK then sends a request to the EC2 instance metadata service at `169.254.169.254` (on Azure that address is Azure's own metadata service), and every start logs `WARN Unable to retrieve the requested metadata` (`EC2MetadataUtils`). With the variable set, the SDK stops before sending anything; Elasticsearch only reports the missing region if an S3 repository needs one. Setting `s3.client.*.region` does not prevent the lookup. ECK rolls the Elasticsearch pods once. Releases that override `eck-elasticsearch.nodeSets` replace the whole list and must add the variable themselves. Leave it out if you use an S3 snapshot repository that takes its region or credentials from the EC2 instance metadata service.
+
 ## 0.4.0 (2026-12-09)
 
 - Final release of the 0.4.0 line: everything from 0.4.0-rc.0 to 0.4.0-rc.3 below, plus the changes listed here.
