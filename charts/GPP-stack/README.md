@@ -609,8 +609,6 @@ An umbrella chart for the GPP stack
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].config."node.store.allow_mmap" | bool | `false` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].count | int | `1` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].name | string | `"default"` |  |
-| gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].name | string | `"AWS_EC2_METADATA_DISABLED"` |  |
-| gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].env[0].value | string | `"true"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].name | string | `"elasticsearch"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.limits.memory | string | `"2Gi"` |  |
 | gpp-zoeken.eck-elasticsearch.nodeSets[0].podTemplate.spec.containers[0].resources.requests.memory | string | `"2Gi"` |  |
