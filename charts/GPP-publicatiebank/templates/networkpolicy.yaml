@@ -1,0 +1,23 @@
+{{- if .Values.nginx.reuseLimits.enabled }}
+# nginx can only give regular use priority if it sees all requests to the web pods.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "gpp-publicatiebank.fullname" . }}
+  labels:
+    {{- include "gpp-publicatiebank.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "gpp-publicatiebank.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "gpp-publicatiebank.nginxSelectorLabels" . | nindent 14 }}
+      ports:
+        - port: 8000
+          protocol: TCP
+{{- end }}

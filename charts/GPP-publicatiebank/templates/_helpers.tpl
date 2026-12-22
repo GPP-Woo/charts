@@ -235,3 +235,34 @@ templated entries), so the comparison sees the final mount paths.
 {{- if not $taken -}}true{{- end -}}
 {{- end -}}
 {{- end }}
+
+{{/*
+The thresholds of `nginx.reuseLimits` as JSON: `withKey` and `anonymous`, the number of
+requests in progress from which nginx refuses that kind of reuse. Fails on values with which
+the limits would silently not work.
+*/}}
+{{- define "gpp-publicatiebank.nginxReuseLimits.thresholds" -}}
+{{- if or (ne (int .Values.nginx.replicaCount) 1) .Values.nginx.autoscaling.enabled -}}
+{{- fail "nginx.reuseLimits needs exactly one nginx pod (nginx.replicaCount: 1, no nginx.autoscaling): each pod counts requests separately" -}}
+{{- end -}}
+{{- if .Values.nginx.existingConfigmap -}}
+{{- fail "nginx.reuseLimits has no effect with nginx.existingConfigmap: the limits are in the chart's own ConfigMap" -}}
+{{- end -}}
+{{- if not (and .Values.settings.uwsgi.processes .Values.settings.uwsgi.threads) -}}
+{{- fail "nginx.reuseLimits needs settings.uwsgi.processes and settings.uwsgi.threads to calculate its thresholds" -}}
+{{- end -}}
+{{- $withKey := int .Values.nginx.reuseLimits.threadsLeftFree.withKey -}}
+{{- $anonymous := int .Values.nginx.reuseLimits.threadsLeftFree.anonymous -}}
+{{- if lt $withKey 0 -}}
+{{- fail "nginx.reuseLimits.threadsLeftFree.withKey can't be negative" -}}
+{{- end -}}
+{{- if lt $anonymous $withKey -}}
+{{- fail (printf "nginx.reuseLimits.threadsLeftFree.anonymous (%d) can't be lower than withKey (%d): anonymous reuse would get priority over reuse with a key" $anonymous $withKey) -}}
+{{- end -}}
+{{- $replicas := ternary .Values.autoscaling.minReplicas .Values.replicaCount .Values.autoscaling.enabled -}}
+{{- $threads := mul (int $replicas) (int .Values.settings.uwsgi.processes) (int .Values.settings.uwsgi.threads) -}}
+{{- if le $threads (int64 $anonymous) -}}
+{{- fail (printf "nginx.reuseLimits would refuse all anonymous reuse: there are %d web threads, and threadsLeftFree.anonymous is %d" $threads $anonymous) -}}
+{{- end -}}
+{{- dict "withKey" (sub $threads $withKey) "anonymous" (sub $threads $anonymous) | toJson -}}
+{{- end }}

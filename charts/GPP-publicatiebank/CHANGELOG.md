@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.1.0-rc.0 (2026-12-22)
+
+- Set appVersion to 3.1.0-rc.0, which adds the reuse API (`/hergebruik/`). **Make a backup of the database before upgrading:** the migrations replace the API keys with their hash, which can't be reversed. See the [3.1.0-rc.0 release notes](https://github.com/GPP-Woo/GPP-publicatiebank/blob/3.1.0-rc.0/CHANGELOG.rst).
+- The app limits anonymous reuse per client IP address, which it derives from `X-Forwarded-For` and `NUM_PROXIES` (default 1, set it with `extraEnvVars`). Don't count this chart's nginx as a proxy: it passes `X-Forwarded-For` on without adding to it. Count only the proxies in front of it that do add to it, such as your ingress controller.
+- Added `nginx.reuseLimits` (off by default): when the web pods run out of threads, nginx refuses anonymous reuse (`/hergebruik/`) first, then reuse with a key, and never regular use. A refused request gets a 503 with `Retry-After`. The thresholds follow from the number of web threads, so `settings.uwsgi.processes` and `settings.uwsgi.threads` must be set. Starts in dry-run mode: set `nginx.reuseLimits.dryRun: false` to really refuse requests.
+- `nginx.reuseLimits.enabled` also creates a NetworkPolicy that lets only nginx reach the web pods. Before enabling it, make sure that `settings.gppPublicatiebank.baseUrl` of GPP-app and GPP-burgerportaal, and any `extraIngress`, point at the ingress or the nginx Service, not at the web Service. This also applies in dry-run mode.
+- With `nginx.reuseLimits.enabled` the access log of `/hergebruik/` has the priority, key id and number of bytes per request, and no IP address. The key id stays empty until GPP-publicatiebank sends it (`X-Hergebruik-Sleutel`).
+- With `nginx.reuseLimits.enabled` nginx refuses uploads to `/hergebruik/` (413). That API is read-only, but nginx would write a body of up to `nginx.config.clientMaxBodySize` to disk before the app could refuse it.
+- Only `/hergebruik/` has to be reachable from the internet. The `ingress` example now has a public hostname for just that path, and the `extraIngress` example a restricted one for the admin. An existing ingress with path `/` also exposes the reuse API, the regular API and the admin.
+- The app now also accepts the hostname of the nginx Service (`ALLOWED_HOSTS`), so GPP-app and GPP-burgerportaal can use it as `settings.gppPublicatiebank.baseUrl`. GPP-zoeken downloads documents from the hostname that GPP-app or the admin used, so it must be able to reach that hostname.
+- Corrected the `extraIngress` example: it pointed at the web Service on port 8000, which that Service doesn't have. It now points at the nginx Service.
+
 ## 3.0.0 (2026-12-09)
 
 - Final release of the 3.0.0 line: everything from 3.0.0-rc.0 to 3.0.0-rc.3 below, plus the changes listed here.
