@@ -1,3 +1,8 @@
+{{- $limits := .Values.nginx.reuseLimits }}
+{{- $thresholds := dict }}
+{{- if $limits.enabled }}
+{{- $thresholds = include "gpp-publicatiebank.nginxReuseLimits.thresholds" . | fromJson }}
+{{- end }}
 {{- if not .Values.nginx.existingConfigmap }}
 apiVersion: v1
 kind: ConfigMap
@@ -22,6 +27,33 @@ data:
     {{- end }}
 
   default.conf: |
+    {{- if $limits.enabled }}
+    # One counter for all requests in progress to the web pods. The counter belongs to the
+    # zone and its key, the limit to the directive: locations share the count, each with
+    # its own limit.
+    limit_conn_zone all zone=inflight:1m;
+    limit_conn_dry_run {{ $limits.dryRun | ternary "on" "off" }};
+    # The access log has every refusal. At a higher level nginx also writes them, with the
+    # client's IP address, to the error log.
+    limit_conn_log_level info;
+
+    map $http_authorization $reuse_priority {
+        "~\S"   2;  # non-blank Authorization: GPP-publicatiebank accepts the key or answers 401
+        default 3;  # anonymous
+    }
+
+    map $limit_conn_status $retry_after {
+        REJECTED {{ int $limits.retryAfterSeconds }};
+        default  "";  # add_header leaves out a header with an empty value
+    }
+
+    # no IP address
+    log_format reuse escape=json
+        '{"time":"$time_iso8601","priority":"$reuse_priority",'
+        '"key":"$upstream_http_x_hergebruik_sleutel","limit":"$limit_conn_status",'
+        '"status":$status,"bytes":$body_bytes_sent,"request":"$request"}';
+
+    {{- end }}
     server {
         listen 8080 default_server;
         server_name {{ .Values.settings.allowedHosts  | replace "," " "}} localhost;
@@ -58,7 +90,37 @@ data:
         gzip_disable        "MSIE [1-6]\.";
         gzip_vary           on;
 
+        {{- if $limits.enabled }}
+
+        add_header Retry-After $retry_after always;
+
+        location /hergebruik/ {
+            access_log /var/log/nginx/access.log reuse;
+            proxy_hide_header X-Hergebruik-Sleutel;
+            client_max_body_size 1k;  # read-only: don't write uploads to disk
+            # limit_conn isn't allowed in an if. This return runs before limit_conn, so
+            # every request is counted once.
+            error_page 418 = @reuse_anonymous;
+            if ($reuse_priority = 3) {
+                return 418;
+            }
+            limit_conn inflight {{ $thresholds.withKey }};
+            include conf.d/proxy;
+        }
+
+        location @reuse_anonymous {
+            access_log /var/log/nginx/access.log reuse;
+            proxy_hide_header X-Hergebruik-Sleutel;
+            client_max_body_size 1k;  # read-only: don't write uploads to disk
+            limit_conn inflight {{ $thresholds.anonymous }};
+            include conf.d/proxy;
+        }
+        {{- end }}
+
         location / {
+            {{- if $limits.enabled }}
+            limit_conn inflight 10000;  # regular use: counted, never refused
+            {{- end }}
             include conf.d/proxy;
         }
 
@@ -71,6 +133,9 @@ data:
 
         location ~ ^/api/v[0-9]+/documenten/[a-fA-F0-9-]+/bestandsdelen/[a-fA-F0-9-]+$ {
           client_max_body_size {{ .Values.settings.documentMaxBodySize | default "4G" }};
+          {{- if $limits.enabled }}
+          limit_conn inflight 10000;
+          {{- end }}
           include conf.d/proxy;
         }
 

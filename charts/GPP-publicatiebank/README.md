@@ -1,6 +1,6 @@
 # gpp-publicatiebank
 
-![Version: 3.0.0](https://img.shields.io/badge/Version-3.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.0.1](https://img.shields.io/badge/AppVersion-3.0.1-informational?style=flat-square)
+![Version: 3.1.0-rc.0](https://img.shields.io/badge/Version-3.1.0--rc.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.0-rc.0](https://img.shields.io/badge/AppVersion-3.1.0--rc.0-informational?style=flat-square)
 
 Een registratie die voorziet in de "Openbare Documenten opslag"-functionaliteiten
 
@@ -85,6 +85,11 @@ Een registratie die voorziet in de "Openbare Documenten opslag"-functionaliteite
 | nginx.readinessProbe | object | `{}` |  |
 | nginx.replicaCount | int | `1` |  |
 | nginx.resources | object | `{}` |  |
+| nginx.reuseLimits.dryRun | bool | `true` | Only log which requests would be refused (`"limit":"REJECTED_DRY_RUN"` in the access log), without refusing them. The upload limit and the NetworkPolicy do apply. Set to `false` once the log shows that `threadsLeftFree` suits the load. |
+| nginx.reuseLimits.enabled | bool | `false` | Give regular use (GPP-app, burgerportaal, admin) priority over the reuse API (`/hergebruik/`), and reuse with a key priority over anonymous reuse. <details><summary>More information</summary> nginx counts the requests in progress to the web pods. With N = web replicas (`autoscaling.minReplicas` with autoscaling) x `settings.uwsgi.processes` x `settings.uwsgi.threads`, a reuse request is only admitted if it leaves the number of threads in `threadsLeftFree` free. Otherwise nginx answers 503 with `Retry-After`. Regular use is never refused. nginx also refuses uploads to `/hergebruik/`, which is read-only. `false` doesn't turn reuse off, it only means that nginx doesn't limit it: who has access is configured in the admin of GPP-publicatiebank. Requires `settings.uwsgi.processes` and `settings.uwsgi.threads`, exactly one nginx replica, and no `nginx.existingConfigmap`. Also creates a NetworkPolicy that lets only nginx reach the web pods, because nginx can't count requests that bypass it: point `settings.gppPublicatiebank.baseUrl` of GPP-app and GPP-burgerportaal at the nginx Service (`http://<nginx Service>.<namespace>`) or an ingress, not at the web Service. GPP-zoeken downloads documents from the hostname that GPP-app or the admin used, so it must be able to reach that hostname. The NetworkPolicy only works if the cluster's network plugin enforces it. With more than one web replica the priority is best effort: a request can still land on a pod whose threads are all busy.</details> |
+| nginx.reuseLimits.retryAfterSeconds | int | `10` | Value of the `Retry-After` header on the 503 for a refused request. |
+| nginx.reuseLimits.threadsLeftFree.anonymous | int | `4` | Number of threads that anonymous reuse always leaves free, for regular use and reuse with a key. At least `withKey`. |
+| nginx.reuseLimits.threadsLeftFree.withKey | int | `2` | Number of threads that reuse with a key always leaves free, for regular use. |
 | nginx.securityContext.capabilities.drop[0] | string | `"ALL"` |  |
 | nginx.securityContext.readOnlyRootFilesystem | bool | `false` |  |
 | nginx.securityContext.runAsNonRoot | bool | `true` |  |
